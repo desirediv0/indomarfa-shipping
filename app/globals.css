@@ -1,0 +1,103 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-navy: #06131d;
+  --color-navy-2: #0a1c29;
+  --color-ink: #030809;
+  --color-silver: #c5d0d0;
+  --color-silver-light: #e6ebeb;
+  --color-ocean: #17465b;
+  --color-ocean-light: #2a6a85;
+  --color-soft: #f4f7f8;
+  --color-muted: #55666d;
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-oswald), ui-sans-serif, system-ui, sans-serif;
+  --font-label: var(--font-barlow-condensed), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-scroll-dot: scroll-dot 2.2s var(--ease-premium) infinite;
+  @keyframes scroll-dot {
+    0% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    70% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(16px);
+      opacity: 0;
+    }
+  }
+  --animate-ping-slow: ping-slow 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+  @keyframes ping-slow {
+    75%,
+    100% {
+      transform: scale(2.6);
+      opacity: 0;
+    }
+  }
+  --animate-dash: dash 18s linear infinite;
+  @keyframes dash {
+    to {
+      stroke-dashoffset: -400;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-soft font-sans text-navy antialiased;
+    overflow-x: hidden;
+  }
+  ::selection {
+    @apply bg-ocean text-white;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-silver);
+    outline-offset: 3px;
+  }
+}
+
+@utility shell {
+  width: min(1280px, calc(100% - 2.5rem));
+  margin-inline: auto;
+  @media (width >= 48rem) {
+    width: min(1280px, calc(100% - 4rem));
+  }
+}
+
+@utility text-silver-gradient {
+  background: linear-gradient(180deg, #ffffff 0%, #e6ebeb 40%, #a9b8b9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-silver-sheen {
+  background: linear-gradient(135deg, #f4f7f7 0%, #c5d0d0 45%, #e6ebeb 60%, #9fb0b2 100%);
+}
+
+@utility grain {
+  background-image: radial-gradient(rgba(197, 208, 208, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

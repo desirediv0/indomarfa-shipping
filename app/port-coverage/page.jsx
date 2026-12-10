@@ -1,0 +1,120 @@
+import { Info, Waves } from 'lucide-react'
+import { PageHero } from '@/components/PageHero'
+import { PortCoverageMap } from '@/components/PortCoverageMap'
+import { PortCard } from '@/components/PortCard'
+import { CTASection } from '@/components/CTASection'
+import { Reveal, Stagger, StaggerItem } from '@/components/Reveal'
+import { Eyebrow, Heading } from '@/components/ui'
+import { coverageNote, eastPorts, westPorts } from '@/lib/site'
+import { cn } from '@/lib/utils'
+
+export const metadata = {
+  title: 'Port Coverage',
+  description:
+    'INDOMARFA’s intended operational network across Indian ports on the western and eastern coastlines, from Kandla and Mumbai to Chennai, Visakhapatnam and Kolkata.',
+  alternates: { canonical: '/port-coverage' },
+}
+
+export default function PortCoveragePage() {
+  return (
+    <>
+      <PageHero
+        crumb="Port Coverage"
+        eyebrow="Indian port network"
+        title="Our Operational Network Across Indian Ports"
+        subtitle="Supporting maritime operations across India’s western and eastern coastlines."
+        image="/images/port-cranes-aerial.jpg"
+        alt="Aerial view of a large container port with cranes"
+      />
+
+      <section className="bg-white py-10 md:py-14 lg:py-20">
+        <div className="shell grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-12">
+          <Reveal>
+            <Eyebrow>The network</Eyebrow>
+            <Heading className="mt-6">Twelve major ports. Two seaboards.</Heading>
+          </Reveal>
+          <Reveal
+            delay={0.1}
+            className="space-y-5 text-[clamp(0.9rem,1.3vw,1.0625rem)] leading-relaxed text-muted"
+          >
+            <p>
+              India’s maritime trade flows through major ports on the Arabian Sea and the Bay of
+              Bengal. Our intended coverage includes six key ports on each coastline — positioned to
+              support principals calling across the country’s principal trade gateways.
+            </p>
+            <p>
+              Each port call is supported through the applicable port-specific permissions and local
+              operational arrangements, with INDOMARFA remaining the principal’s single point of
+              accountability.
+            </p>
+            <p>
+              We also seek to extend our operational reach to other non-major ports and private
+              ports through appropriate local arrangements and regulatory authorisations.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      <PortCoverageMap />
+
+      <CoastSection title="Western Coast" sea="Arabian Sea" ports={westPorts} />
+      <CoastSection title="Eastern Coast" sea="Bay of Bengal" ports={eastPorts} east />
+
+      <section className="bg-soft pb-24">
+        <div className="shell">
+          <Reveal className="flex gap-5 border-l-2 border-ocean bg-white p-7 md:p-10">
+            <Info className="mt-1 size-6 shrink-0 text-ocean" />
+            <div>
+              <p className="font-label text-sm font-semibold tracking-[0.24em] text-ocean uppercase">
+                Important note
+              </p>
+              <p className="mt-3 leading-relaxed text-navy/80">{coverageNote}</p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <CTASection
+        eyebrow="Port agency enquiries"
+        title="Discuss Your Port Agency Requirements."
+        text="Tell us your vessel, cargo and port of call — we’ll confirm how we can support the call."
+        image="/images/harbor-aerial.jpg"
+        alt="Aerial view of cargo ship alongside container cranes"
+      />
+    </>
+  )
+}
+
+function CoastSection({ title, sea, ports, east }) {
+  return (
+    <section className={cn('py-10 md:py-14 lg:py-20', east ? 'bg-soft' : 'bg-white')}>
+      <div className="shell">
+        <Reveal className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <p
+              className={cn(
+                'flex items-center gap-3 font-label text-sm font-semibold tracking-[0.3em] uppercase',
+                east ? 'text-ocean-light' : 'text-ocean',
+              )}
+            >
+              <Waves className="size-4" /> {sea}
+            </p>
+            <h2 className="mt-4 font-display text-[clamp(1.6rem,4.4vw,3rem)] leading-[1] font-semibold uppercase">
+              {title}
+            </h2>
+          </div>
+          <p className="font-label text-sm tracking-[0.3em] text-muted uppercase">
+            {ports.length} ports
+          </p>
+        </Reveal>
+        <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {ports.map((p, i) => (
+            <StaggerItem key={p.name}>
+              <PortCard port={p} index={i} east={east} />
+            </StaggerItem>
+          ))}
+        </Stagger>
+      </div>
+    </section>
+  )
+}
