@@ -11,7 +11,7 @@ import { services } from '@/lib/site'
 export const metadata = {
   title: 'Our Services',
   description:
-    'Husbandry agency, port agency, cargo agency and documentation & regulatory compliance services for vessels calling at Indian ports.',
+    'Husbandry agency, port agency, cargo agency, documentation & regulatory compliance and dry bulk ship broking services for vessels and cargo interests at Indian ports.',
   alternates: { canonical: '/services' },
 }
 
@@ -45,9 +45,9 @@ export default function ServicesPage() {
         crumb="Our Services"
         eyebrow="What we do"
         title="Our Maritime Services"
-        subtitle="Comprehensive Ship Agency & Port Support Solutions — from appointment to sailing."
-        image="/images/vessel-harbor.jpg"
-        alt="Container vessel and tug alongside gantry cranes in harbour"
+        subtitle="Comprehensive ship agency, port support and dry bulk ship broking — from fixture to sailing."
+        image="/images/bulkers-berth-aerial.jpg"
+        alt="Aerial view of bulk carriers loading alongside a jetty at dawn"
       >
         <div className="mt-7 flex flex-wrap gap-2">
           {services.map((s) => {
@@ -107,7 +107,7 @@ export default function ServicesPage() {
           </p>
           <div className="relative h-20 w-40 shrink-0 overflow-hidden">
             <Image
-              src="/images/ship-sea-aerial-2.jpg"
+              src="/images/tanker-top-green.jpg"
               alt=""
               fill
               sizes="160px"
@@ -121,8 +121,8 @@ export default function ServicesPage() {
         eyebrow="Appoint INDOMARFA"
         title="Planning a call at an Indian port?"
         text="Share your vessel details and port of call — our team will respond with the support you need."
-        image="/images/port-night.jpg"
-        alt="Illuminated container port at night"
+        image="/images/bulker-sunset.jpg"
+        alt="Geared bulk carrier at sea in the evening light"
       />
     </>
   )

@@ -15,8 +15,9 @@ export function ServiceBlock({ service, index }) {
   const dark = index % 2 === 1
   const reversed = index % 2 === 1
   const Icon = serviceIcons[service.id]
-  const visible = open ? service.items : service.items.slice(0, PREVIEW)
-  const hasMore = service.items.length > PREVIEW
+  const items = service.items || []
+  const visible = open ? items : items.slice(0, PREVIEW)
+  const hasMore = items.length > PREVIEW
 
   return (
     <section
@@ -87,7 +88,7 @@ export function ServiceBlock({ service, index }) {
                   dark ? 'text-silver' : 'text-ocean',
                 )}
               >
-                We coordinate with
+                {service.stakeholdersLabel || 'We coordinate with'}
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {service.stakeholders.map((s) => (
@@ -105,64 +106,100 @@ export function ServiceBlock({ service, index }) {
             </Reveal>
           )}
 
-          <Reveal className="mt-7">
-            <p
-              className={cn(
-                'mb-4 font-label text-sm font-semibold tracking-[0.24em] uppercase',
-                dark ? 'text-silver' : 'text-ocean',
-              )}
-            >
-              {service.id === 'cargo-agency' ? 'Vessel types supported' : 'Scope of service'}
-            </p>
-            <ul className={cn('border-t', dark ? 'border-silver/15' : 'border-navy/10')}>
-              <AnimatePresence initial={false}>
-                {visible.map((item) => (
-                  <motion.li
-                    key={item}
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.35 }}
+          {service.sections && (
+            <div className={cn('mt-7 border-t', dark ? 'border-silver/15' : 'border-navy/10')}>
+              {service.sections.map((sec, i) => (
+                <Reveal
+                  key={sec.title}
+                  delay={i * 0.05}
+                  className={cn('border-b py-6', dark ? 'border-silver/15' : 'border-navy/10')}
+                >
+                  <h3
                     className={cn(
-                      'overflow-hidden border-b',
-                      dark ? 'border-silver/15' : 'border-navy/10',
+                      'flex items-center gap-3 font-label text-sm font-semibold tracking-[0.24em] uppercase',
+                      dark ? 'text-silver' : 'text-ocean',
                     )}
                   >
-                    <span className="flex items-start gap-4 py-4">
-                      <Check
-                        className={cn('mt-1 size-4 shrink-0', dark ? 'text-silver' : 'text-ocean')}
-                      />
-                      <span className={dark ? 'text-white/90' : 'text-navy/85'}>{item}</span>
+                    <span className="tabular-nums opacity-60">
+                      {String(i + 1).padStart(2, '0')}
                     </span>
-                  </motion.li>
-                ))}
-              </AnimatePresence>
-            </ul>
-            {service.note && (
+                    {sec.title}
+                  </h3>
+                  <p
+                    className={cn('mt-3 leading-relaxed', dark ? 'text-white/85' : 'text-navy/80')}
+                  >
+                    {sec.text}
+                  </p>
+                </Reveal>
+              ))}
+            </div>
+          )}
+
+          {items.length > 0 && (
+            <Reveal className="mt-7">
               <p
                 className={cn(
-                  'mt-5 border-l-2 pl-4 text-sm leading-relaxed',
-                  dark ? 'border-silver/40 text-silver/75' : 'border-ocean text-muted',
+                  'mb-4 font-label text-sm font-semibold tracking-[0.24em] uppercase',
+                  dark ? 'text-silver' : 'text-ocean',
                 )}
               >
-                {service.note}
+                {service.id === 'cargo-agency' ? 'Vessel types supported' : 'Scope of service'}
               </p>
-            )}
-            {hasMore && (
-              <button
-                type="button"
-                onClick={() => setOpen((v) => !v)}
-                aria-expanded={open}
-                className={cn(
-                  'mt-6 inline-flex items-center gap-2 font-label text-sm font-semibold tracking-[0.2em] uppercase transition-colors',
-                  dark ? 'text-silver hover:text-white' : 'text-ocean hover:text-navy',
-                )}
-              >
-                {open ? 'Show less' : `View all ${service.items.length} services`}
-                <ChevronDown className={cn('size-4 transition-transform', open && 'rotate-180')} />
-              </button>
-            )}
-          </Reveal>
+              <ul className={cn('border-t', dark ? 'border-silver/15' : 'border-navy/10')}>
+                <AnimatePresence initial={false}>
+                  {visible.map((item) => (
+                    <motion.li
+                      key={item}
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.35 }}
+                      className={cn(
+                        'overflow-hidden border-b',
+                        dark ? 'border-silver/15' : 'border-navy/10',
+                      )}
+                    >
+                      <span className="flex items-start gap-4 py-4">
+                        <Check
+                          className={cn(
+                            'mt-1 size-4 shrink-0',
+                            dark ? 'text-silver' : 'text-ocean',
+                          )}
+                        />
+                        <span className={dark ? 'text-white/90' : 'text-navy/85'}>{item}</span>
+                      </span>
+                    </motion.li>
+                  ))}
+                </AnimatePresence>
+              </ul>
+              {service.note && (
+                <p
+                  className={cn(
+                    'mt-5 border-l-2 pl-4 text-sm leading-relaxed',
+                    dark ? 'border-silver/40 text-silver/75' : 'border-ocean text-muted',
+                  )}
+                >
+                  {service.note}
+                </p>
+              )}
+              {hasMore && (
+                <button
+                  type="button"
+                  onClick={() => setOpen((v) => !v)}
+                  aria-expanded={open}
+                  className={cn(
+                    'mt-6 inline-flex items-center gap-2 font-label text-sm font-semibold tracking-[0.2em] uppercase transition-colors',
+                    dark ? 'text-silver hover:text-white' : 'text-ocean hover:text-navy',
+                  )}
+                >
+                  {open ? 'Show less' : `View all ${items.length} services`}
+                  <ChevronDown
+                    className={cn('size-4 transition-transform', open && 'rotate-180')}
+                  />
+                </button>
+              )}
+            </Reveal>
+          )}
         </div>
       </div>
     </section>

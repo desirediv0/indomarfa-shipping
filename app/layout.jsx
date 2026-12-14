@@ -20,7 +20,7 @@ const barlowCondensed = Barlow_Condensed({
 })
 
 const description =
-  'Independent ship agency and maritime services in India — husbandry, port and cargo agency, vessel attendance and maritime documentation.'
+  'Independent ship agency and maritime services in India — husbandry, port and cargo agency, vessel attendance, maritime documentation and dry bulk ship broking.'
 
 export const metadata = {
   metadataBase: new URL(company.siteUrl),
@@ -35,6 +35,8 @@ export const metadata = {
     'port agency',
     'husbandry agency',
     'cargo agency',
+    'ship broking',
+    'dry bulk shipbroking',
     'maritime services',
     'INDOMARFA',
   ],
@@ -46,10 +48,10 @@ export const metadata = {
     description,
     images: [
       {
-        url: '/images/port-twilight.jpg',
+        url: '/images/tanker-bow-sunset.jpg',
         width: 2400,
-        height: 1600,
-        alt: 'Container vessel at a port at blue hour',
+        height: 1350,
+        alt: 'Crude tanker at anchor at sunset',
       },
     ],
   },
@@ -57,7 +59,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'INDOMARFA Shipping India',
     description,
-    images: ['/images/port-twilight.jpg'],
+    images: ['/images/tanker-bow-sunset.jpg'],
   },
   robots: { index: true, follow: true },
 }
@@ -73,7 +75,7 @@ const jsonLd = {
   description,
   url: company.siteUrl,
   logo: `${company.siteUrl}/brand/logo-full.png`,
-  image: `${company.siteUrl}/images/port-twilight.jpg`,
+  image: `${company.siteUrl}/images/tanker-bow-sunset.jpg`,
   telephone: '+91-95408-45559',
   address: {
     '@type': 'PostalAddress',

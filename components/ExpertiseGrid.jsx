@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { serviceIcons } from './ServiceCards'
 import { Stagger, StaggerItem } from './Reveal'
+import { cn } from '@/lib/utils'
 
 const items = [
   {
@@ -28,18 +29,32 @@ const items = [
     text: 'Vessel documentation, customs coordination, immigration and port clearance support.',
     more: ['SOF & NOR', 'Manifests', 'Port D/A'],
   },
+  {
+    id: 'ship-broking',
+    title: 'Ship Broking',
+    text: 'Dry bulk shipbroking and cargo broking — matching cargo requirements with suitable vessel availability.',
+    more: ['Vessel sourcing', 'Cargo employment', 'Freight negotiation'],
+  },
 ]
 
 export function ExpertiseGrid() {
   return (
     <Stagger
-      className="grid border-t border-l border-silver/20 sm:grid-cols-2 xl:grid-cols-4"
+      className="grid border-t border-l border-silver/20 sm:grid-cols-2 lg:grid-cols-6 xl:grid-cols-5"
       gap={0.1}
     >
       {items.map((s, i) => {
         const Icon = serviceIcons[s.id]
         return (
-          <StaggerItem key={s.id} className="border-r border-b border-silver/20">
+          <StaggerItem
+            key={s.id}
+            className={cn(
+              'border-r border-b border-silver/20 xl:col-span-1',
+              // 2 cols: last card spans the row · lg: 3 + 2 · xl: 5 across
+              i === items.length - 1 && 'sm:col-span-2',
+              i < 3 ? 'lg:col-span-2' : 'lg:col-span-3',
+            )}
+          >
             <Link
               href={`/services#${s.id}`}
               className="group relative flex h-full min-h-[18rem] flex-col overflow-hidden p-6 transition-colors duration-500 hover:bg-silver-light md:min-h-[20rem] md:p-8"

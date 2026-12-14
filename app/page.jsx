@@ -74,8 +74,8 @@ export default function HomePage() {
           <div className="relative">
             <ImageReveal className="relative aspect-[4/3] overflow-hidden bg-navy lg:aspect-[4/5]">
               <Image
-                src="/images/ship-high-angle.jpg"
-                alt="Large container vessel seen from above at sea"
+                src="/images/tanker-aerial-bow.jpg"
+                alt="Gas tanker under way, seen from the air"
                 fill
                 quality={88}
                 sizes="(max-width: 1024px) 100vw, 52vw"
@@ -142,8 +142,8 @@ export default function HomePage() {
             </Reveal>
             <Reveal delay={0.1}>
               <p className="max-w-md leading-relaxed text-silver/75 lg:ml-auto">
-                Four service lines, one accountable agent — attending your vessel from appointment
-                to sailing.
+                Five service lines, one accountable partner — from fixing the vessel to attending it
+                from appointment to sailing.
               </p>
             </Reveal>
           </div>
@@ -155,8 +155,8 @@ export default function HomePage() {
       <section className="relative isolate flex min-h-[46svh] items-center overflow-hidden py-14 text-white md:min-h-[60svh] md:py-20">
         <Parallax className="absolute -z-20" amount={18}>
           <Image
-            src="/images/harbor-sunset.jpg"
-            alt="Cargo vessel moored in harbour at sunset"
+            src="/images/bulker-silhouette.jpg"
+            alt="Geared bulk carrier silhouetted against the sunset"
             fill
             quality={88}
             sizes="100vw"
@@ -247,7 +247,7 @@ export default function HomePage() {
       <section className="relative isolate overflow-hidden bg-ink py-12 text-white md:py-16 lg:py-24">
         <Parallax className="absolute -z-20 opacity-45" amount={16}>
           <Image
-            src="/images/port-night.jpg"
+            src="/images/tanker-deck-dusk.jpg"
             alt=""
             fill
             quality={85}
@@ -288,8 +288,8 @@ export default function HomePage() {
         eyebrow="Get in touch"
         title="Let’s discuss your next port call."
         text="Connect with our team for reliable ship agency and maritime support across Indian ports."
-        image="/images/ship-sea-aerial.jpg"
-        alt="Aerial view of a container ship underway at sea"
+        image="/images/capesize-tugs.jpg"
+        alt="Large red-hulled merchant ship attended by tugs at sea"
       />
     </>
   )

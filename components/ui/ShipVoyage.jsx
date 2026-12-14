@@ -52,7 +52,12 @@ function bell(step) {
   master.gain.exponentialRampToValueAtTime(0.0001, t + 2.2)
   master.connect(audioCtx.destination)
   // inharmonic partials give the metallic bell colour
-  ;[[1, 1], [2.01, 0.5], [2.76, 0.35], [5.4, 0.18]].forEach(([m, g]) => {
+  ;[
+    [1, 1],
+    [2.01, 0.5],
+    [2.76, 0.35],
+    [5.4, 0.18],
+  ].forEach(([m, g]) => {
     const o = audioCtx.createOscillator()
     const og = audioCtx.createGain()
     o.type = 'sine'
@@ -167,13 +172,19 @@ export function ShipVoyage() {
   const at = (y) => `${((y / SEA.height) * 100).toFixed(4)}%`
 
   return (
-    <section ref={root} className={`sv${still ? ' sv--still' : ''}`} aria-labelledby="voyage-title">
+    <section ref={root} className={`sv${still ? 'sv--still' : ''}`} aria-labelledby="voyage-title">
       <style>{CSS}</style>
       <div className="sv-stage">
         {/* the sea */}
         <div className="sv-ground" ref={ground} aria-hidden="true">
-          <div className="sv-tex sv-tex--a" style={{ backgroundImage: turbulence('0.006 0.02', 3) }} />
-          <div className="sv-tex sv-tex--b" style={{ backgroundImage: turbulence('0.02 0.05', 9) }} />
+          <div
+            className="sv-tex sv-tex--a"
+            style={{ backgroundImage: turbulence('0.006 0.02', 3) }}
+          />
+          <div
+            className="sv-tex sv-tex--b"
+            style={{ backgroundImage: turbulence('0.02 0.05', 9) }}
+          />
           {SEA.stations.map((y, i) => (
             <span
               key={y}
@@ -253,10 +264,10 @@ const CSS = `
 
 .sv-ship { position: absolute; top: 40%; left: 0; height: min(60vmin, 640px); aspect-ratio: 1520 / 2688; will-change: transform; }
 .sv-ship img { position: relative; display: block; width: 100%; height: 100%; max-width: none; }
-.sv-hullshadow { position: absolute; inset: 2% 0 0; transform: translate(-9%, 4%); border-radius: 45% 45% 30% 30% / 14% 14% 6% 6%;
+.sv-hullshadow { position: absolute; inset: 2% 18% 0; transform: translate(-9%, 4%); border-radius: 45% 45% 30% 30% / 14% 14% 6% 6%;
   background: rgb(0 15 30 / .5); filter: blur(22px); }
 /* foam trailing the stern (stern is the top of the unrotated picture's opposite end) */
-.sv-wake { position: absolute; left: 50%; top: 96%; width: 150%; height: 120%; transform: translateX(-50%);
+.sv-wake { position: absolute; left: 50%; top: 96%; width: 110%; height: 120%; transform: translateX(-50%);
   background:
     radial-gradient(ellipse 22% 100% at 50% 0%, rgb(255 255 255 / .85), rgb(255 255 255 / .25) 45%, transparent 75%),
     radial-gradient(ellipse 50% 100% at 50% 0%, rgb(255 255 255 / .3), transparent 72%);

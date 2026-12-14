@@ -1,17 +1,16 @@
 import { Info, Waves } from 'lucide-react'
 import { PageHero } from '@/components/PageHero'
 import { PortCoverageMap } from '@/components/PortCoverageMap'
-import { PortCard } from '@/components/PortCard'
+import { RegionCard } from '@/components/RegionCard'
 import { CTASection } from '@/components/CTASection'
 import { Reveal, Stagger, StaggerItem } from '@/components/Reveal'
 import { Eyebrow, Heading } from '@/components/ui'
-import { coverageNote, eastPorts, westPorts } from '@/lib/site'
+import { coverageNote, eastRegions, portCount, westRegions } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 export const metadata = {
   title: 'Port Coverage',
-  description:
-    'INDOMARFA’s intended operational network across Indian ports on the western and eastern coastlines, from Kandla and Mumbai to Chennai, Visakhapatnam and Kolkata.',
+  description: `INDOMARFA’s intended operational network across ${portCount()} Indian ports — Kandla, Mundra, the Gujarat ports, Mumbai, JNPT, Goa and Kochi in the west to Chennai, Vizag, Paradip, Haldia and Kolkata in the east.`,
   alternates: { canonical: '/port-coverage' },
 }
 
@@ -23,24 +22,26 @@ export default function PortCoveragePage() {
         eyebrow="Indian port network"
         title="Our Operational Network Across Indian Ports"
         subtitle="Supporting maritime operations across India’s western and eastern coastlines."
-        image="/images/port-cranes-aerial.jpg"
-        alt="Aerial view of a large container port with cranes"
+        image="/images/vlcc-tug.jpg"
+        alt="Crude tankers at anchor with a tug in attendance"
       />
 
       <section className="bg-white py-10 md:py-14 lg:py-20">
         <div className="shell grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-12">
           <Reveal>
             <Eyebrow>The network</Eyebrow>
-            <Heading className="mt-6">Twelve major ports. Two seaboards.</Heading>
+            <Heading className="mt-6">{portCount()} ports. Two seaboards.</Heading>
           </Reveal>
           <Reveal
             delay={0.1}
             className="space-y-5 text-[clamp(0.9rem,1.3vw,1.0625rem)] leading-relaxed text-muted"
           >
             <p>
-              India’s maritime trade flows through major ports on the Arabian Sea and the Bay of
-              Bengal. Our intended coverage includes six key ports on each coastline — positioned to
-              support principals calling across the country’s principal trade gateways.
+              India’s maritime trade flows through major and non-major ports on the Arabian Sea and
+              the Bay of Bengal. Our intended coverage spans {portCount('west')} ports on the
+              western coast and {portCount('east')} on the eastern coast, organised into regional
+              clusters — from the Gulf of Kutch, Jamnagar and Surat to the Konkan coast, and from
+              Tuticorin to the Hooghly.
             </p>
             <p>
               Each port call is supported through the applicable port-specific permissions and local
@@ -57,8 +58,8 @@ export default function PortCoveragePage() {
 
       <PortCoverageMap />
 
-      <CoastSection title="Western Coast" sea="Arabian Sea" ports={westPorts} />
-      <CoastSection title="Eastern Coast" sea="Bay of Bengal" ports={eastPorts} east />
+      <CoastSection title="Western Coast" sea="Arabian Sea" regions={westRegions} />
+      <CoastSection title="Eastern Coast" sea="Bay of Bengal" regions={eastRegions} east />
 
       <section className="bg-soft pb-24">
         <div className="shell">
@@ -78,14 +79,15 @@ export default function PortCoveragePage() {
         eyebrow="Port agency enquiries"
         title="Discuss Your Port Agency Requirements."
         text="Tell us your vessel, cargo and port of call — we’ll confirm how we can support the call."
-        image="/images/harbor-aerial.jpg"
-        alt="Aerial view of cargo ship alongside container cranes"
+        image="/images/bulk-loading-terminal.jpg"
+        alt="Bulk carrier loading beneath a shiploader at a bulk terminal"
       />
     </>
   )
 }
 
-function CoastSection({ title, sea, ports, east }) {
+function CoastSection({ title, sea, regions, east }) {
+  const count = regions.reduce((n, r) => n + r.ports.length, 0)
   return (
     <section className={cn('py-10 md:py-14 lg:py-20', east ? 'bg-soft' : 'bg-white')}>
       <div className="shell">
@@ -104,13 +106,13 @@ function CoastSection({ title, sea, ports, east }) {
             </h2>
           </div>
           <p className="font-label text-sm tracking-[0.3em] text-muted uppercase">
-            {ports.length} ports
+            {regions.length} regions · {count} ports
           </p>
         </Reveal>
-        <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {ports.map((p, i) => (
-            <StaggerItem key={p.name}>
-              <PortCard port={p} index={i} east={east} />
+        <Stagger className="gap-5 sm:columns-2 lg:columns-3">
+          {regions.map((r, i) => (
+            <StaggerItem key={r.id} className="mb-5 break-inside-avoid">
+              <RegionCard region={r} index={i} east={east} />
             </StaggerItem>
           ))}
         </Stagger>

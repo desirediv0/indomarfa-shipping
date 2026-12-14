@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { Anchor, ArrowUpRight, FileCheck2, Container, Ship } from 'lucide-react'
+import { Anchor, ArrowUpRight, FileCheck2, Container, Handshake, Ship } from 'lucide-react'
 import { Stagger, StaggerItem } from './Reveal'
 import { services } from '@/lib/site'
 
@@ -9,6 +9,7 @@ export const serviceIcons = {
   'port-agency': Ship,
   'cargo-agency': Container,
   documentation: FileCheck2,
+  'ship-broking': Handshake,
 }
 
 export function ServiceCards() {

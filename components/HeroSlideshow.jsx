@@ -10,34 +10,34 @@ import { company } from '@/lib/site'
 
 const slides = [
   {
-    src: '/images/ship-sea-aerial-2.jpg',
-    alt: 'Container ship sailing across the open ocean',
-    caption: 'Ocean passage',
+    src: '/images/bulker-wake-aerial.jpg',
+    alt: 'Bulk carrier under way across calm water, seen from the air',
+    caption: 'Dry bulk under way',
+    pos: 'object-[65%_center]',
+  },
+  {
+    src: '/images/tanker-bow-sunset.jpg',
+    alt: 'Crude tanker at anchor at sunset, seen bow-on from the air',
+    caption: 'Tanker at anchorage',
     pos: 'object-[60%_center]',
   },
   {
-    src: '/images/freight-harbor.jpg',
-    alt: 'Cargo vessel alongside gantry cranes at a commercial port',
-    caption: 'Commercial port call',
-    pos: 'object-center',
+    src: '/images/bulk-loading-terminal.jpg',
+    alt: 'Bulk carrier loading beneath a shiploader at a bulk terminal',
+    caption: 'Bulk loading berth',
+    pos: 'object-[60%_center]',
   },
   {
-    src: '/images/crane-containers.jpg',
-    alt: 'Container terminal with ship-to-shore cranes',
-    caption: 'Container terminal',
+    src: '/images/tanker-tug-aerial.jpg',
+    alt: 'Tanker under way with a tug in attendance, seen from above',
+    caption: 'Tanker with tug escort',
     pos: 'object-[70%_center]',
   },
   {
-    src: '/images/harbor-aerial.jpg',
-    alt: 'Aerial view of a container ship berthed at a modern port',
-    caption: 'Port operations',
-    pos: 'object-center',
-  },
-  {
-    src: '/images/port-twilight.jpg',
-    alt: 'Container vessel under illuminated cranes at blue hour',
-    caption: 'Blue hour berth',
-    pos: 'object-[65%_center]',
+    src: '/images/tanker-sunset.jpg',
+    alt: 'Tanker at anchor at dusk with other vessels on the horizon',
+    caption: 'Anchorage at dusk',
+    pos: 'object-[60%_center]',
   },
 ]
 const INTERVAL = 4000

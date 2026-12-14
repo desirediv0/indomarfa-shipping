@@ -46,8 +46,8 @@ export default function ContactPage() {
         eyebrow="Get in touch"
         title="Let’s Connect for Your Next Port Call"
         subtitle={`Get in touch with ${company.name} for ship agency and maritime service enquiries.`}
-        image="/images/harbor-sunset.jpg"
-        alt="Cargo ship moored in harbour at sunset"
+        image="/images/tanker-anchored.jpg"
+        alt="Tanker at anchor in calm blue water"
       />
 
       <section className="relative z-10 -mt-10 pb-10">

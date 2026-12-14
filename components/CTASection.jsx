@@ -9,8 +9,8 @@ export function CTASection({
   eyebrow = 'Let’s talk port calls',
   title = 'Looking for a Reliable Ship Agency Partner in India?',
   text = 'Connect with our team for professional ship agency and maritime assistance.',
-  image = '/images/port-twilight.jpg',
-  alt = 'Container vessel alongside illuminated cranes at twilight',
+  image = '/images/bulker-open-sea.jpg',
+  alt = 'Bulk carrier at sea, seen from the air',
   titleClassName = 'uppercase',
 }) {
   return (

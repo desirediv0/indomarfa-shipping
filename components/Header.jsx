@@ -55,7 +55,10 @@ export function Header() {
       >
         <Logo priority />
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-8 lg:flex xl:gap-10">
+        <nav
+          aria-label="Main navigation"
+          className="hidden items-center gap-6 lg:flex xl:gap-8 2xl:gap-10"
+        >
           {navItems.map((item) => {
             const active = pathname === item.href
             return (
@@ -64,7 +67,7 @@ export function Header() {
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'group relative py-2 font-label text-[0.95rem] font-medium tracking-[0.14em] uppercase transition-colors',
+                  'group relative py-2 font-label text-[0.95rem] font-medium tracking-[0.14em] whitespace-nowrap uppercase transition-colors',
                   active ? 'text-white' : 'text-white/70 hover:text-white',
                 )}
               >
@@ -83,7 +86,7 @@ export function Header() {
         <div className="flex items-center gap-3">
           <Link
             href="/contact"
-            className="group hidden items-center gap-2 px-5 py-3 font-label text-sm font-semibold tracking-[0.16em] text-navy uppercase transition-all duration-300 bg-silver-sheen hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-12px_rgba(197,208,208,0.8)] md:inline-flex"
+            className="group hidden items-center gap-2 px-5 py-3 font-label text-sm font-semibold tracking-[0.16em] whitespace-nowrap text-navy uppercase transition-all duration-300 bg-silver-sheen hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-12px_rgba(197,208,208,0.8)] md:inline-flex lg:hidden xl:inline-flex"
           >
             Request a Quote
             <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

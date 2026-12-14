@@ -116,8 +116,8 @@ export default function AboutPage() {
         eyebrow="Independent Ship Agency & Maritime Services"
         title="About INDOMARFA"
         subtitle="An independent ship agency company in India — a dependable representative of vessel principals at Indian ports."
-        image="/images/ship-high-angle.jpg"
-        alt="High-angle view of a large container ship at sea"
+        image="/images/bulker-mountains.jpg"
+        alt="Large bulk carrier at anchor beneath snow-capped mountains"
       />
 
       {/* 1. About us */}
@@ -170,8 +170,8 @@ export default function AboutPage() {
         <div className="grid lg:grid-cols-[0.85fr_1.15fr]">
           <ImageReveal className="relative min-h-[16rem] sm:min-h-[22rem] lg:min-h-full">
             <Image
-              src="/images/seaport-cloudy.jpg"
-              alt="Aerial view of an industrial seaport with berths and container yards"
+              src="/images/bulker-fog.jpg"
+              alt="Bulk carrier emerging from low sea fog, seen from the air"
               fill
               quality={85}
               sizes="(max-width: 1024px) 100vw, 45vw"
@@ -327,8 +327,8 @@ export default function AboutPage() {
       <section className="relative isolate overflow-hidden py-10 text-white md:py-14 lg:py-20">
         <Parallax className="absolute -z-20" amount={18}>
           <Image
-            src="/images/working-ship.jpg"
-            alt="Offshore working vessel at sea"
+            src="/images/chemical-tanker.jpg"
+            alt="Chemical tanker at anchor in open water"
             fill
             quality={85}
             sizes="100vw"
@@ -386,8 +386,8 @@ export default function AboutPage() {
             </Reveal>
             <ImageReveal className="relative mt-8 hidden aspect-[4/3] overflow-hidden bg-navy lg:block">
               <Image
-                src="/images/freight-harbor.jpg"
-                alt="Container ship under gantry cranes at dusk"
+                src="/images/tanker-deck-rainbow.jpg"
+                alt="View along a crude tanker’s deck towards the bow, with a rainbow"
                 fill
                 quality={85}
                 sizes="35vw"
@@ -453,8 +453,8 @@ export default function AboutPage() {
         eyebrow="Appoint INDOMARFA"
         title="Your reliable local maritime partner in India."
         text="Talk to our team about your next port call."
-        image="/images/container-ship.jpg"
-        alt="Cargo ship alongside a quay with cranes"
+        image="/images/bulker-deep-blue.jpg"
+        alt="Bulk carrier at sea, seen from the air"
       />
     </>
   )
