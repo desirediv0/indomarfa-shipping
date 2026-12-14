@@ -119,7 +119,7 @@ const sections = [
     body: (
       <p>
         We may update this policy from time to time. The latest version will always be available on
-        this page, with the date it was last updated. See also our{' '}
+        this page. See also our{' '}
         <Link href="/terms" className="text-ocean underline">
           Terms of Use
         </Link>
@@ -133,7 +133,6 @@ export default function PrivacyPolicyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="10 December 2026"
       intro="Your privacy matters to us. This policy explains what personal information INDOMARFA collects through this website, how we use it and the choices you have."
       sections={sections}
     />

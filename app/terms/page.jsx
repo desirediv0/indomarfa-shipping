@@ -119,7 +119,6 @@ export default function TermsPage() {
   return (
     <LegalPage
       title="Terms of Use"
-      updated="10 December 2026"
       intro="Please read these terms carefully. They apply to everyone who visits or uses this website."
       sections={sections}
     />

@@ -27,9 +27,11 @@ export function LegalPage({ title, updated, intro, sections }) {
           <h1 className="mt-5 font-display text-[clamp(1.9rem,6vw,4rem)] leading-[1] font-semibold uppercase">
             {title}
           </h1>
-          <p className="mt-4 font-label text-sm tracking-[0.2em] text-silver/70 uppercase">
-            Last updated: {updated}
-          </p>
+          {updated && (
+            <p className="mt-4 font-label text-sm tracking-[0.2em] text-silver/70 uppercase">
+              Last updated: {updated}
+            </p>
+          )}
         </div>
       </section>
 

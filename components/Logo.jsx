@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 /**
  * Brand lockup built from the client's original artwork:
  *  - metallic monogram and INDOMARFA wordmark are the untouched originals (background removed)
- *  - "SINCE 2026" is replaced with the tagline "PROGRESS WITH QUALITY", set as live text
+ *  - the original date line is replaced with the tagline "PROGRESS WITH QUALITY", set as live text
  */
 export function Logo({ variant = 'horizontal', className, priority = false, linked = true }) {
   const content =

@@ -4,7 +4,6 @@ import { Logo } from './Logo'
 import { company, mapsLink, navItems, services } from '@/lib/site'
 
 export function Footer() {
-  const year = new Date().getFullYear()
   return (
     <footer className="relative overflow-hidden bg-ink text-white">
       <div aria-hidden className="absolute inset-0 grain opacity-60" />
@@ -84,9 +83,7 @@ export function Footer() {
 
       <div className="relative border-t border-silver/10">
         <div className="shell flex flex-col gap-3 py-6 text-xs text-silver/55 md:flex-row md:items-center md:justify-between">
-          <p>
-            © {year} {company.name}. All rights reserved.
-          </p>
+          <p>© {company.name}. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <Link href="/privacy-policy" className="transition-colors hover:text-white">
               Privacy Policy
