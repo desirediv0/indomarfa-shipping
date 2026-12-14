@@ -44,7 +44,7 @@ export const metadata = {
     type: 'website',
     locale: 'en_IN',
     siteName: company.name,
-    title: 'INDOMARFA Shipping India | Progress with Quality',
+    title: `INDOMARFA Shipping India | ${company.tagline}`,
     description,
     images: [
       {
@@ -71,7 +71,7 @@ const jsonLd = {
   '@type': 'LocalBusiness',
   '@id': `${company.siteUrl}/#organization`,
   name: company.name,
-  slogan: 'Progress with Quality',
+  slogan: company.tagline,
   description,
   url: company.siteUrl,
   logo: `${company.siteUrl}/brand/logo-full.png`,

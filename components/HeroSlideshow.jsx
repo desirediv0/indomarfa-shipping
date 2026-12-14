@@ -188,7 +188,7 @@ export function HeroSlideshow() {
               {company.name}
             </p>
             <p className="mt-1 font-label text-[0.62rem] tracking-[0.4em] text-silver/70 uppercase sm:text-[0.7rem]">
-              Progress with Quality
+              {company.tagline}
             </p>
           </div>
 

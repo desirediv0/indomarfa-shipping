@@ -18,6 +18,7 @@ import { CTASection } from '@/components/CTASection'
 import { Parallax } from '@/components/Parallax'
 import { ImageReveal, Reveal, Stagger, StaggerItem } from '@/components/Reveal'
 import { Button, Eyebrow } from '@/components/ui'
+import { company } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 export const metadata = {
@@ -277,7 +278,7 @@ export default function HomePage() {
           <Reveal className="mt-8 flex items-center gap-6 md:mt-7">
             <span aria-hidden className="h-px flex-1 bg-gradient-to-r from-silver to-transparent" />
             <p className="font-label text-sm font-semibold tracking-[0.5em] text-silver uppercase md:text-base">
-              Progress with quality.
+              {company.tagline}.
             </p>
           </Reveal>
         </div>

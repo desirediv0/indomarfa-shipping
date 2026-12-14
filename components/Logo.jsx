@@ -1,11 +1,12 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { company } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 /**
  * Brand lockup built from the client's original artwork:
  *  - metallic monogram and INDOMARFA wordmark are the untouched originals (background removed)
- *  - the original date line is replaced with the tagline "PROGRESS WITH QUALITY", set as live text
+ *  - the original date line is replaced with the tagline (company.tagline), set as live text
  */
 export function Logo({ variant = 'horizontal', className, priority = false, linked = true }) {
   const content =
@@ -27,8 +28,8 @@ export function Logo({ variant = 'horizontal', className, priority = false, link
           priority={priority}
           className="mt-3 h-auto w-44 md:w-52"
         />
-        <span className="mt-2 font-label text-[0.7rem] font-medium tracking-[0.42em] whitespace-nowrap text-silver md:text-xs">
-          PROGRESS WITH QUALITY
+        <span className="mt-2 font-label text-[0.7rem] font-medium tracking-[0.62em] whitespace-nowrap text-silver uppercase md:text-xs">
+          {company.tagline}
         </span>
       </span>
     ) : (
@@ -50,8 +51,8 @@ export function Logo({ variant = 'horizontal', className, priority = false, link
             priority={priority}
             className="h-[17px] w-auto md:h-[22px]"
           />
-          <span className="mt-1.5 font-label text-[0.56rem] font-medium tracking-[0.34em] whitespace-nowrap text-silver md:mt-2 md:text-[0.68rem] md:tracking-[0.38em]">
-            PROGRESS WITH QUALITY
+          <span className="mt-1.5 font-label text-[0.56rem] font-medium tracking-[0.34em] whitespace-nowrap text-silver uppercase md:mt-2 md:text-[0.68rem] md:tracking-[0.38em]">
+            {company.tagline}
           </span>
         </span>
       </span>

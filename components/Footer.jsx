@@ -91,7 +91,7 @@ export function Footer() {
             <Link href="/terms" className="transition-colors hover:text-white">
               Terms of Use
             </Link>
-            <span className="font-label tracking-[0.3em] uppercase">Progress with Quality</span>
+            <span className="font-label tracking-[0.3em] uppercase">{company.tagline}</span>
           </div>
         </div>
       </div>

@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ChevronRight } from 'lucide-react'
 import { Parallax } from './Parallax'
+import { company } from '@/lib/site'
 
 const ease = [0.22, 1, 0.36, 1]
 
@@ -135,7 +136,7 @@ export function PageHero({
               </ol>
             </nav>
             <p className="hidden font-label text-xs tracking-[0.4em] text-silver/70 uppercase md:block">
-              Progress with Quality
+              {company.tagline}
             </p>
             <a
               href={`#${nextId}`}
