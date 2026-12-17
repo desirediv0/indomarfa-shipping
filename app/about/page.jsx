@@ -269,7 +269,7 @@ export default function AboutPage() {
                 <h3 className="mt-5 font-display text-[clamp(1.05rem,1.6vw,1.25rem)] font-semibold tracking-wide text-navy uppercase transition-colors group-hover:text-white">
                   {c.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted transition-colors group-hover:text-silver/75">
+                <p className="mt-2 text-left text-sm leading-relaxed text-muted transition-colors group-hover:text-silver/75">
                   {c.text}
                 </p>
               </StaggerItem>

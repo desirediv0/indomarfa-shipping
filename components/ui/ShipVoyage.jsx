@@ -221,7 +221,7 @@ export function ShipVoyage() {
                   <span>{String(i + 1).padStart(2, '0')}</span>
                   {t}
                 </h3>
-                <p>{d}</p>
+                <p className="text-left">{d}</p>
               </li>
             ))}
           </ol>

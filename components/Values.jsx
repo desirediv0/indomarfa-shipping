@@ -37,7 +37,7 @@ export function Values() {
           <h3 className="mt-6 text-silver-gradient font-display text-[clamp(1.4rem,2.6vw,1.9rem)] font-semibold tracking-[0.12em] uppercase">
             {v.title}
           </h3>
-          <p className="mt-4 leading-relaxed text-silver/75">{v.text}</p>
+          <p className="mt-4 text-left leading-relaxed text-silver/75">{v.text}</p>
         </StaggerItem>
       ))}
     </Stagger>

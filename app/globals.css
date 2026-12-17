@@ -59,6 +59,30 @@
   ::selection {
     @apply bg-ocean text-white;
   }
+  /* Body copy is justified site-wide; "pretty" wrapping avoids a lone word on the last line. */
+  p {
+    text-align: justify;
+    text-wrap: pretty;
+  }
+  /* Phone columns are narrow, so long words may be hyphenated there to keep the word spacing even
+     (at least 5 letters stay on each side of a break). Wider screens never hyphenate. */
+  @media (width < 40rem) {
+    p {
+      hyphens: auto;
+      hyphenate-limit-chars: auto 5 5;
+    }
+  }
+  /* Display lines, labels, short card text marked text-left and text inside centred or
+     right-aligned blocks keep their alignment and are not hyphenated; names in bold are never
+     split. A text-* utility on the paragraph itself still sets its alignment. */
+  p:where(.font-display, .font-label, .text-left),
+  :where(.text-center, .text-right) p {
+    text-align: inherit;
+    hyphens: manual;
+  }
+  p :where(strong, b) {
+    hyphens: manual;
+  }
   :focus-visible {
     outline: 2px solid var(--color-silver);
     outline-offset: 3px;

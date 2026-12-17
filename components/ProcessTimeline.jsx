@@ -77,7 +77,7 @@ export function ProcessTimeline() {
               <h3 className="mt-3 font-display text-[clamp(1.1rem,1.8vw,1.4rem)] font-semibold tracking-wide text-navy uppercase">
                 {s.title}
               </h3>
-              <p className="mt-3 max-w-sm leading-relaxed text-muted">{s.text}</p>
+              <p className="mt-3 max-w-sm text-left leading-relaxed text-muted">{s.text}</p>
             </div>
           </StaggerItem>
         ))}

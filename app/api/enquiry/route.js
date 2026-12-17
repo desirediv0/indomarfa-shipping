@@ -1,12 +1,12 @@
 /**
- * Enquiry endpoint — integration-ready.
+ * Enquiry endpoint.
  *
- * Set ENQUIRY_WEBHOOK_URL (in .env.local or your host's environment settings) to any endpoint that accepts
- * a JSON POST: a Zapier/Make/Formspree webhook, a CRM intake URL, or your own email-sending function.
- * Until it is set, the endpoint returns 503 and the form shows an honest error state (no fake success).
+ * Enquiries are emailed to ENQUIRY_TO_EMAIL through Resend (RESEND_API_KEY), and also POSTed as JSON
+ * to ENQUIRY_WEBHOOK_URL when one is set (e.g. a Google Sheet, Zapier/Make or a CRM). See .env.example.
+ * With nothing configured the endpoint returns 503 and the form shows an honest error state.
  */
 import { LIMITS, validateEnquiry } from '@/lib/enquiry'
-import { clean as s, forward, json, rateLimited, readJson } from '@/lib/webhook'
+import { clean as s, deliver, json, rateLimited, readJson } from '@/lib/submissions'
 
 export async function POST(request) {
   const [body, invalid] = await readJson(request)
@@ -36,8 +36,28 @@ export async function POST(request) {
   if (Object.keys(fields).length)
     return json({ error: 'Please correct the highlighted fields.', fields }, 422)
 
-  return forward(process.env.ENQUIRY_WEBHOOK_URL, data, {
-    unavailable: 'Online enquiries are temporarily unavailable.',
-    failed: 'Your enquiry could not be delivered right now.',
+  return deliver({
+    email: {
+      to: process.env.ENQUIRY_TO_EMAIL,
+      replyTo: data.email,
+      subject: `Website enquiry: ${data.service} — ${data.fullName}`,
+      heading: 'New enquiry from the website contact form',
+      rows: [
+        ['Name', data.fullName],
+        ['Company', data.companyName],
+        ['Email', data.email],
+        ['Phone', data.phone],
+        ['Service', data.service],
+        ['Vessel', data.vesselName],
+        ['Port of call', data.portOfCall],
+        ['Message', data.message],
+      ],
+    },
+    webhook: process.env.ENQUIRY_WEBHOOK_URL,
+    payload: data,
+    messages: {
+      unavailable: 'Online enquiries are temporarily unavailable.',
+      failed: 'Your enquiry could not be delivered right now.',
+    },
   })
 }

@@ -75,7 +75,7 @@ export function ExpertiseGrid() {
               <h3 className="mt-8 font-display text-[clamp(1.25rem,2vw,1.5rem)] leading-tight font-semibold tracking-wide text-white uppercase transition-colors duration-500 group-hover:text-navy md:mt-10">
                 {s.title}
               </h3>
-              <p className="mt-4 text-[0.95rem] leading-relaxed text-silver/75 transition-colors duration-500 group-hover:text-navy/75">
+              <p className="mt-4 text-left text-[0.95rem] leading-relaxed text-silver/75 transition-colors duration-500 group-hover:text-navy/75">
                 {s.text}
               </p>
               <div className="grid grid-rows-[0fr] transition-all duration-500 group-hover:grid-rows-[1fr] group-focus-visible:grid-rows-[1fr]">

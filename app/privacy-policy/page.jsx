@@ -14,7 +14,8 @@ const sections = [
     title: 'Who we are',
     body: (
       <p>
-        This website is operated by {company.name} (“INDOMARFA”, “we”, “us”), an independent ship
+        This website is operated by {company.name} (
+        <span className="whitespace-nowrap">“INDOMARFA”</span>, “we”, “us”), an independent ship
         agency with its office at {company.addressOneLine}. We are responsible for the personal
         information described in this policy.
       </p>

@@ -1,12 +1,13 @@
 /**
  * Career application endpoint.
  *
- * Applications are forwarded as a JSON POST (with formType: 'career-application') to
- * CAREERS_WEBHOOK_URL, or to ENQUIRY_WEBHOOK_URL when no separate careers webhook is set.
- * Until one of them is set, the endpoint returns 503 and the form shows an honest error state.
+ * Applications are emailed to CAREERS_TO_EMAIL (or ENQUIRY_TO_EMAIL when that is not set) through
+ * Resend, and also POSTed as JSON (formType: 'career-application') to CAREERS_WEBHOOK_URL or
+ * ENQUIRY_WEBHOOK_URL when one is set. See .env.example. With nothing configured the endpoint
+ * returns 503 and the form shows an honest error state.
  */
 import { CAREER_LIMITS as L, careerAreas, validateApplication } from '@/lib/careers'
-import { clean as s, forward, json, rateLimited, readJson } from '@/lib/webhook'
+import { clean as s, deliver, json, rateLimited, readJson } from '@/lib/submissions'
 
 export async function POST(request) {
   const [body, invalid] = await readJson(request)
@@ -33,12 +34,25 @@ export async function POST(request) {
   if (Object.keys(fields).length)
     return json({ error: 'Please correct the highlighted fields.', fields }, 422)
 
-  return forward(
-    process.env.CAREERS_WEBHOOK_URL || process.env.ENQUIRY_WEBHOOK_URL,
-    { formType: 'career-application', ...data },
-    {
+  return deliver({
+    email: {
+      to: process.env.CAREERS_TO_EMAIL || process.env.ENQUIRY_TO_EMAIL,
+      replyTo: data.email,
+      subject: `Career application: ${data.area} — ${data.fullName}`,
+      heading: 'New career application from the website',
+      rows: [
+        ['Name', data.fullName],
+        ['Email', data.email],
+        ['Phone', data.phone],
+        ['Area of interest', data.area],
+        ['About', data.message],
+      ],
+    },
+    webhook: process.env.CAREERS_WEBHOOK_URL || process.env.ENQUIRY_WEBHOOK_URL,
+    payload: { formType: 'career-application', ...data },
+    messages: {
       unavailable: 'Online applications are temporarily unavailable.',
       failed: 'Your application could not be delivered right now.',
     },
-  )
+  })
 }

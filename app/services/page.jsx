@@ -88,7 +88,7 @@ export default function ServicesPage() {
                   Step {i + 1}
                 </p>
                 <h3 className="mt-2 font-display text-xl font-semibold">{f.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{f.text}</p>
+                <p className="mt-2 text-left text-sm leading-relaxed text-muted">{f.text}</p>
               </StaggerItem>
             ))}
           </Stagger>

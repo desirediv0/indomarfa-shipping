@@ -70,7 +70,7 @@ export function LegalPage({ title, updated, intro, sections }) {
             ))}
             <div className="mt-8 border-t border-navy/10 pt-6 text-sm leading-relaxed text-muted">
               <p className="font-semibold text-navy">{company.name}</p>
-              <p>{company.addressOneLine}</p>
+              <p className="text-left">{company.addressOneLine}</p>
               <p>
                 Mobile:{' '}
                 <a href={company.phoneHref} className="text-ocean underline">
